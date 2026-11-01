@@ -1,7 +1,7 @@
 import './App.scss';
 import './styles/newsite.scss';
 import { Helmet } from 'react-helmet';
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import Header from './components/Header/header';
 import Footer from './components/Footer/footer';
@@ -126,6 +126,8 @@ function App() {
         <Route path="/privacy-policy" element={<PrivacyPage />} />
         <Route path="/links" element={<LinksPage />} />
         <Route path="/link" element={<LinksPage />} />
+        {/* Any other address (an old bookmark, a typo) goes to the home page instead of a blank page. */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
   );
