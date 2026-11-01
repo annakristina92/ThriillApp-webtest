@@ -109,9 +109,13 @@
 .thriill-site .links-title { display: block; font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
 .thriill-site .links-chev { font-size: 1.4rem; color: var(--text-dim); }
 
-/* Each badge in its platform's own brand color, so it is recognised at a glance.
-   Thriill's own website keeps the app's blue (--accent). */
-.thriill-site .links-badge.is-apple { background: #0a84ff; }
+/* Each badge in its platform's own brand color, so it is recognised at a glance. */
+/* Apple's own look: black with the white logo, so it differs from blue Facebook
+   and from the white Thriill logo on the website card. */
+.thriill-site .links-badge.is-apple { background: #000; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
+/* The website is Thriill itself, so its badge is the real Thriill logo. */
+.thriill-site .links-badge.is-thriill { background: none; overflow: hidden; }
+.thriill-site .links-badge.is-thriill img { display: block; width: 100%; height: 100%; }
 .thriill-site .links-badge.is-googlePlay { background: #01875f; }
 .thriill-site .links-badge.is-youtube { background: #ff0000; }
 .thriill-site .links-badge.is-instagram {

@@ -18,7 +18,7 @@ const OTHER_LINKS = [
   { label: 'Instagram', href: 'https://www.instagram.com/thriillapp?igsh=dWlmbWR5NWhyYnhq', icon: 'instagram' },
   { label: 'TikTok', href: 'https://www.tiktok.com/@thriill.com?_t=8pkNUYkvnpg&_r=1', icon: 'tiktok' },
   { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61558666558135', icon: 'facebook' },
-  { label: 'Website', href: 'https://thriill.com', icon: 'globe' },
+  { label: 'Website', href: 'https://thriill.com', icon: 'thriill' },
   { label: 'Support us, if you like', eyebrow: 'Ko-fi', href: 'https://ko-fi.com/thriill', icon: 'kofi', kind: 'support' },
 ];
 
@@ -30,7 +30,9 @@ const Links = () => {
   const card = (link) => (
     <li key={link.href}>
       <a className={`links-card${link.kind ? ` is-${link.kind}` : ''}`} href={link.href}>
-        <span className={`links-badge is-${link.icon}`}><Icon name={link.icon} /></span>
+        <span className={`links-badge is-${link.icon}`}>
+          {link.icon === 'thriill' ? <img src={logo} alt="" width="38" height="38" /> : <Icon name={link.icon} />}
+        </span>
         <span className="links-body">
           {link.eyebrow && <span className="links-eyebrow">{link.eyebrow}</span>}
           <span className="links-title">{link.label}</span>

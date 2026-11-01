@@ -4,7 +4,6 @@ import iconShare from '../../assets/icon-share.svg';
 import iconClose from '../../assets/icon-close.svg';
 import iconMuted from '../../assets/icon-muted.svg';
 import iconUnmuted from '../../assets/icon-unmuted.svg';
-import linkGlobe from '../../assets/link-globe.svg';
 import linkApple from '../../assets/link-apple.svg';
 import linkGooglePlay from '../../assets/link-google-play.svg';
 import linkYoutube from '../../assets/link-youtube.svg';
@@ -21,7 +20,6 @@ const ICONS = {
   close: iconClose,
   muted: iconMuted,
   unmuted: iconUnmuted,
-  globe: linkGlobe,
   apple: linkApple,
   googlePlay: linkGooglePlay,
   youtube: linkYoutube,
