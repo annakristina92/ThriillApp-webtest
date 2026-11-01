@@ -19,6 +19,7 @@ const BookWaitlist = () => {
     data.append('EMAIL', email.trim());
     data.append('email_address_check', ''); // Brevo's spam trap: must stay empty
     data.append('locale', 'en');
+    data.append('html_type', 'simple');
     try {
       await fetch(BOOK_WAITLIST_URL, { method: 'POST', body: data, mode: 'no-cors' });
       setStatus('done');
