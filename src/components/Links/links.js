@@ -30,7 +30,7 @@ const Links = () => {
   const card = (link) => (
     <li key={link.href}>
       <a className={`links-card${link.kind ? ` is-${link.kind}` : ''}`} href={link.href}>
-        <span className="links-badge"><Icon name={link.icon} /></span>
+        <span className={`links-badge is-${link.icon}`}><Icon name={link.icon} /></span>
         <span className="links-body">
           {link.eyebrow && <span className="links-eyebrow">{link.eyebrow}</span>}
           <span className="links-title">{link.label}</span>
@@ -68,7 +68,6 @@ const Links = () => {
         </button>
       </header>
 
-      <p className="links-intro">Ear training and music theory, made fun.</p>
 
       <ul className="links-list">
         {stores.map(card)}

@@ -13,7 +13,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 24px;
 }
 .thriill-site .links-brand {
   display: flex;
@@ -66,12 +66,6 @@
 .thriill-site .links-share-ring .icon { width: 20px; height: 20px; }
 .thriill-site .links-share:hover .links-share-ring { border-color: var(--text-dim); }
 
-.thriill-site .links-intro {
-  margin: 0 0 20px;
-  color: var(--text-dim);
-  line-height: 1.5;
-}
-
 .thriill-site .links-list {
   display: flex;
   flex-direction: column;
@@ -115,8 +109,20 @@
 .thriill-site .links-title { display: block; font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
 .thriill-site .links-chev { font-size: 1.4rem; color: var(--text-dim); }
 
-/* Ko-fi: the app's closeAccent orange, so "support us" stands apart from the socials. */
-.thriill-site .links-card.is-support .links-badge { background: var(--icon-a); }
+/* Each badge in its platform's own brand color, so it is recognised at a glance.
+   Thriill's own website keeps the app's blue (--accent). */
+.thriill-site .links-badge.is-apple { background: #0a84ff; }
+.thriill-site .links-badge.is-googlePlay { background: #01875f; }
+.thriill-site .links-badge.is-youtube { background: #ff0000; }
+.thriill-site .links-badge.is-instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+.thriill-site .links-badge.is-tiktok {
+  background: #000;
+  box-shadow: -2px -2px 0 #25f4ee, 2px 2px 0 #fe2c55;
+}
+.thriill-site .links-badge.is-facebook { background: #1877f2; }
+.thriill-site .links-badge.is-kofi { background: #ff5e5b; }
 
 /* The book: not a link yet. Gold from the app's medal, never error red. */
 .thriill-site .links-card.is-soon { border-style: dashed; border-color: rgba(184, 134, 11, 0.55); }
