@@ -68,10 +68,6 @@ const BookWaitlist = () => {
           {status === 'error' && (
             <p className="waitlist-note is-error">That didn't go through. Please try again.</p>
           )}
-          <p className="waitlist-note">
-            Only about the book. Unsubscribe anytime.{' '}
-            <a href="/privacy-policy">Privacy policy</a>
-          </p>
         </form>
       )}
 
