@@ -149,3 +149,42 @@
   color: var(--text-dim);
   opacity: 0.6;
 }
+
+/* ---------- Book waitlist (BookWaitlist component) ---------- */
+.thriill-site .links-card.is-soon { flex-direction: column; align-items: stretch; gap: 12px; }
+.thriill-site .links-book-row { display: flex; align-items: center; gap: 14px; }
+.thriill-site .waitlist-open,
+.thriill-site .waitlist-submit {
+  flex-shrink: 0;
+  padding: 10px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--icon-gold);
+  background: rgba(184, 134, 11, 0.18);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.thriill-site .waitlist-open:hover,
+.thriill-site .waitlist-submit:hover:not(:disabled) { background: rgba(184, 134, 11, 0.32); }
+.thriill-site .waitlist-submit:disabled { opacity: 0.6; cursor: default; }
+.thriill-site .waitlist-form { display: flex; flex-direction: column; gap: 8px; }
+.thriill-site .waitlist-label { color: var(--text-dim); font-size: 0.9rem; }
+.thriill-site .waitlist-row { display: flex; gap: 8px; }
+.thriill-site .waitlist-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px; /* 16px keeps iPhones from zooming into the field */
+}
+.thriill-site .waitlist-input:focus { outline: 2px solid var(--icon-gold); outline-offset: 1px; }
+.thriill-site .waitlist-note { margin: 0; font-size: 0.75rem; color: var(--text-dim); }
+.thriill-site .waitlist-note a { color: inherit; }
+.thriill-site .waitlist-note.is-error { color: #ff8a8a; }
+.thriill-site .waitlist-done { margin: 0; font-weight: 700; color: #e8c66a; }

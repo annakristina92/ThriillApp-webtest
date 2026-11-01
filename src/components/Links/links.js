@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { IOS_URL, ANDROID_URL } from '../../siteData';
 import { usePlatform } from '../../siteHelpers';
 import Icon from '../Icon/icon';
+import BookWaitlist from '../BookWaitlist/bookWaitlist';
 import logo from '../../assets/logo.svg';
 import './links.scss';
 
@@ -78,14 +79,7 @@ const Links = () => {
       <ul className="links-list">
         {stores.map(card)}
         <li>
-          <div className="links-card is-soon" aria-label="The Theory Book, coming soon on Amazon">
-            <span className="links-badge"><Icon name="book" /></span>
-            <span className="links-body">
-              <span className="links-eyebrow">Amazon</span>
-              <span className="links-title">The Theory Book</span>
-            </span>
-            <span className="links-soon">Coming soon</span>
-          </div>
+          <BookWaitlist />
         </li>
         {OTHER_LINKS.map(card)}
       </ul>
