@@ -12,6 +12,7 @@ import Repertoire from './components/Repertoire/repertoire';
 import Premium from './components/Premium/premium';
 import Availability from './components/availability/availability';
 import PrivacyPolicy from './components/PrivacyPolicy/privacyPolicy';
+import Links from './components/Links/links';
 import { jumpTo } from './siteHelpers';
 
 const TITLE = 'Thriill — Train Your Ear';
@@ -100,6 +101,20 @@ function PrivacyPage() {
   );
 }
 
+// The "link in bio" page for social profiles. Not linked from anywhere on the site,
+// and kept out of search results; it is only shared directly.
+function LinksPage() {
+  return (
+    <div className="thriill-site">
+      <Helmet>
+        <title>Thriill — Links</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
+      <Links />
+    </div>
+  );
+}
+
 // Both routes use the redesigned components under src/components. The previous
 // design's Particles/Screenshots/ContactDetails components and the old Card component
 // are no longer used and were removed as part of the redesign.
@@ -109,6 +124,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/privacy-policy" element={<PrivacyPage />} />
+        <Route path="/links" element={<LinksPage />} />
       </Routes>
     </Router>
   );
