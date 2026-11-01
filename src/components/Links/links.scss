@@ -3,7 +3,8 @@
   max-width: 460px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 40px 16px 32px;
+  /* Room for the notch and the in-app browser's bars. */
+  padding: calc(28px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
   color: var(--text);
 }
 
@@ -12,7 +13,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 .thriill-site .links-brand {
   display: flex;
@@ -66,7 +67,7 @@
 .thriill-site .links-share:hover .links-share-ring { border-color: var(--text-dim); }
 
 .thriill-site .links-intro {
-  margin: 0 0 28px;
+  margin: 0 0 20px;
   color: var(--text-dim);
   line-height: 1.5;
 }
@@ -74,7 +75,7 @@
 .thriill-site .links-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -83,7 +84,8 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 16px 20px;
+  min-height: 64px;
+  padding: 12px 18px;
   border-radius: var(--radius);
   border: 1px solid rgba(155, 185, 192, 0.12);
   background: linear-gradient(165deg, var(--surface-2) 0%, var(--surface) 100%);
@@ -110,7 +112,7 @@
 .thriill-site .links-badge .icon { width: 18px; height: 18px; }
 .thriill-site .links-body { flex: 1; min-width: 0; }
 .thriill-site .links-eyebrow { margin-bottom: 3px; }
-.thriill-site .links-title { display: block; font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
+.thriill-site .links-title { display: block; font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
 .thriill-site .links-chev { font-size: 1.4rem; color: var(--text-dim); }
 
 /* Ko-fi: the app's closeAccent orange, so "support us" stands apart from the socials. */
@@ -132,7 +134,7 @@
 }
 
 .thriill-site .links-footer {
-  margin: 32px 0 0;
+  margin: 24px 0 0;
   text-align: center;
   font-size: 0.75rem;
   color: var(--text-dim);

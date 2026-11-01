@@ -125,6 +125,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/privacy-policy" element={<PrivacyPage />} />
         <Route path="/links" element={<LinksPage />} />
+        <Route path="/link" element={<LinksPage />} />
       </Routes>
     </Router>
   );

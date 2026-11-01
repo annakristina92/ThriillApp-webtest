@@ -1,24 +1,44 @@
 import { useState } from 'react';
 import { IOS_URL, ANDROID_URL } from '../../siteData';
+import { usePlatform } from '../../siteHelpers';
 import Icon from '../Icon/icon';
 import logo from '../../assets/logo.svg';
 import './links.scss';
 
-// "Link in bio" page for the social profiles (issue #177). It lives at /links and is
-// deliberately not linked from the main site; it is shared on its own.
-const LINKS = [
-  { label: 'Website', href: 'https://thriill.com', icon: 'globe' },
-  { label: 'App Store', href: IOS_URL, icon: 'apple' },
-  { label: 'Google Play', href: ANDROID_URL, icon: 'googlePlay' },
+// "Link in bio" page for the Instagram and TikTok profiles (issue #177). It lives at
+// /links and is deliberately not linked from the main site; it is shared on its own.
+// Visitors arrive on a phone inside Instagram's or TikTok's in-app browser, so links
+// open in the same tab (those browsers handle new tabs poorly, and store links then
+// hand off straight to the store app) and the visitor's own app store comes first.
+const APP_STORE = { label: 'App Store', eyebrow: 'Get the app', href: IOS_URL, icon: 'apple' };
+const GOOGLE_PLAY = { label: 'Google Play', eyebrow: 'Get the app', href: ANDROID_URL, icon: 'googlePlay' };
+
+const OTHER_LINKS = [
   { label: 'YouTube', href: 'https://youtube.com/@thriillapp?feature=shared', icon: 'youtube' },
   { label: 'Instagram', href: 'https://www.instagram.com/thriillapp?igsh=dWlmbWR5NWhyYnhq', icon: 'instagram' },
   { label: 'TikTok', href: 'https://www.tiktok.com/@thriill.com?_t=8pkNUYkvnpg&_r=1', icon: 'tiktok' },
   { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61558666558135', icon: 'facebook' },
+  { label: 'Website', href: 'https://thriill.com', icon: 'globe' },
   { label: 'Support us, if you like', eyebrow: 'Ko-fi', href: 'https://ko-fi.com/thriill', icon: 'kofi', kind: 'support' },
 ];
 
 const Links = () => {
+  const platform = usePlatform();
   const [copied, setCopied] = useState(false);
+  const stores = platform === 'android' ? [GOOGLE_PLAY, APP_STORE] : [APP_STORE, GOOGLE_PLAY];
+
+  const card = (link) => (
+    <li key={link.href}>
+      <a className={`links-card${link.kind ? ` is-${link.kind}` : ''}`} href={link.href}>
+        <span className="links-badge"><Icon name={link.icon} /></span>
+        <span className="links-body">
+          {link.eyebrow && <span className="links-eyebrow">{link.eyebrow}</span>}
+          <span className="links-title">{link.label}</span>
+        </span>
+        <span className="links-chev" aria-hidden="true">›</span>
+      </a>
+    </li>
+  );
 
   const share = () => {
     const url = window.location.href;
@@ -48,28 +68,10 @@ const Links = () => {
         </button>
       </header>
 
-      <p className="links-intro">
-        The app, the socials and what's coming next, all in one place.
-      </p>
+      <p className="links-intro">Ear training and music theory, made fun.</p>
 
       <ul className="links-list">
-        {LINKS.map((link) => (
-          <li key={link.href}>
-            <a
-              className={`links-card${link.kind ? ` is-${link.kind}` : ''}`}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="links-badge"><Icon name={link.icon} /></span>
-              <span className="links-body">
-                {link.eyebrow && <span className="links-eyebrow">{link.eyebrow}</span>}
-                <span className="links-title">{link.label}</span>
-              </span>
-              <span className="links-chev" aria-hidden="true">›</span>
-            </a>
-          </li>
-        ))}
+        {stores.map(card)}
         <li>
           <div className="links-card is-soon" aria-label="The Theory Book, coming soon on Amazon">
             <span className="links-badge"><Icon name="book" /></span>
@@ -80,6 +82,7 @@ const Links = () => {
             <span className="links-soon">Coming soon</span>
           </div>
         </li>
+        {OTHER_LINKS.map(card)}
       </ul>
 
       <p className="links-footer">Thriill! Train Your Ear</p>
