@@ -110,8 +110,8 @@
 .thriill-site .links-chev { font-size: 1.4rem; color: var(--text-dim); }
 
 /* Each badge in its platform's own brand color, so it is recognised at a glance. */
-/* The App Store icon's own light-blue gradient, so it differs from flat Facebook blue. */
-.thriill-site .links-badge.is-appStore { background: linear-gradient(180deg, #1ec2f6 0%, #1a74e8 100%); }
+/* Apple's own look: the black logo on white. */
+.thriill-site .links-badge.is-apple { background: #fff; color: #000; }
 /* The website is Thriill itself, so its badge is the real Thriill logo. */
 .thriill-site .links-badge.is-thriill { background: none; overflow: hidden; }
 .thriill-site .links-badge.is-thriill img { display: block; width: 100%; height: 100%; }
