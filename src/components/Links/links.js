@@ -7,9 +7,8 @@ import './links.scss';
 
 // "Link in bio" page for the Instagram and TikTok profiles (issue #177). It lives at
 // /links and is deliberately not linked from the main site; it is shared on its own.
-// Visitors arrive on a phone inside Instagram's or TikTok's in-app browser, so links
-// open in the same tab (those browsers handle new tabs poorly, and store links then
-// hand off straight to the store app) and the visitor's own app store comes first.
+// Visitors arrive on a phone, mostly from Instagram or TikTok, so the visitor's own
+// app store comes first. Links open in a new tab, so this page stays open behind them.
 const APP_STORE = { label: 'App Store', eyebrow: 'Get the app', href: IOS_URL, icon: 'apple' };
 const GOOGLE_PLAY = { label: 'Google Play', eyebrow: 'Get the app', href: ANDROID_URL, icon: 'googlePlay' };
 
@@ -29,7 +28,12 @@ const Links = () => {
 
   const card = (link) => (
     <li key={link.href}>
-      <a className={`links-card${link.kind ? ` is-${link.kind}` : ''}`} href={link.href}>
+      <a
+        className={`links-card${link.kind ? ` is-${link.kind}` : ''}`}
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <span className={`links-badge is-${link.icon}`}>
           {link.icon === 'thriill' ? <img src={logo} alt="" width="38" height="38" /> : <Icon name={link.icon} />}
         </span>
