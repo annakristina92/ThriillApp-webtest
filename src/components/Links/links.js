@@ -10,7 +10,7 @@ import './links.scss';
 // Visitors arrive on a phone inside Instagram's or TikTok's in-app browser, so links
 // open in the same tab (those browsers handle new tabs poorly, and store links then
 // hand off straight to the store app) and the visitor's own app store comes first.
-const APP_STORE = { label: 'App Store', eyebrow: 'Get the app', href: IOS_URL, icon: 'apple' };
+const APP_STORE = { label: 'App Store', eyebrow: 'Get the app', href: IOS_URL, icon: 'appStore' };
 const GOOGLE_PLAY = { label: 'Google Play', eyebrow: 'Get the app', href: ANDROID_URL, icon: 'googlePlay' };
 
 const OTHER_LINKS = [
