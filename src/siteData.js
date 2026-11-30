@@ -11,6 +11,7 @@ export const NAV_ITEMS = [
   { label: 'Features', href: '#features' },
   { label: 'Repertoire', href: '#repertoire' },
   { label: 'Premium', href: '#premium' },
+  { label: 'Books', href: '#books' },
   { label: 'Download & Contact', href: '#download' },
 ];
 

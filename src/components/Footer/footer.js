@@ -36,6 +36,7 @@ const Footer = ({ home = true }) => {
           {link('#features', 'Features')}
           {link('#repertoire', 'Repertoire')}
           {link('#premium', 'Premium')}
+          <Link to="/books">Books</Link>
           <Link to="/privacy-policy">Privacy<span className="hide-mobile"> policy</span></Link>
         </nav>
         <p className="copyright">© {new Date().getFullYear()} Thriill. All rights reserved.</p>

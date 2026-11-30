@@ -1170,10 +1170,10 @@ section h2 {
   .premium-bg-icon.pos-4 { top: auto; bottom: 4%; right: 6%; left: auto; }
   .premium-bg-icon.pos-5 { top: auto; bottom: 10%; left: 42%; right: auto; }
 
-  /* Footer nav (phone only): one-word labels + tighter spacing so every link
-     fits on one line without sideways scrolling. */
+  /* Footer nav (phone only): one-word labels + tighter spacing, and links that don't
+     fit wrap onto a second line instead of running off the screen. */
   .hide-mobile { display: none; }
-  .footer-inner nav { margin-left: 0; gap: 10px; width: 100%; }
+  .footer-inner nav { margin-left: 0; gap: 8px 12px; width: 100%; flex-wrap: wrap; }
   .footer-inner nav a { font-size: 0.8rem; white-space: nowrap; }
 }
 

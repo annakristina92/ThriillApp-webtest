@@ -6,8 +6,7 @@ import Icon from '../Icon/icon';
 // form (BOOK_WAITLIST_URL), using the field names from Brevo's own embed code. Brevo's
 // form endpoint does not allow reading its reply from another site, so the request is
 // sent "no-cors" and a request that reaches Brevo counts as success.
-const BookWaitlist = () => {
-  const [open, setOpen] = useState(false);
+export function useBookWaitlist() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle'); // idle | sending | done | error
   const enabled = Boolean(BOOK_WAITLIST_URL);
@@ -28,6 +27,46 @@ const BookWaitlist = () => {
     }
   };
 
+  return { email, setEmail, status, enabled, submit };
+}
+
+// The email field and button, shared by the links page and the books section so both
+// sign up to the same Brevo list in exactly the same way.
+export function WaitlistForm({ waitlist, id, label }) {
+  const { email, setEmail, status, submit } = waitlist;
+  return (
+    <form className="waitlist-form" onSubmit={submit}>
+      <label className="waitlist-label" htmlFor={id}>
+        {label}
+      </label>
+      <div className="waitlist-row">
+        <input
+          id={id}
+          className="waitlist-input"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <button className="waitlist-submit" type="submit" disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending…' : 'Notify me'}
+        </button>
+      </div>
+      {status === 'error' && (
+        <p className="waitlist-note is-error">That didn't go through. Please try again.</p>
+      )}
+    </form>
+  );
+}
+
+const BookWaitlist = () => {
+  const [open, setOpen] = useState(false);
+  const waitlist = useBookWaitlist();
+  const { status, enabled } = waitlist;
+
   return (
     <div className={`links-card is-soon${open ? ' is-open' : ''}`}>
       <div className="links-book-row">
@@ -46,30 +85,7 @@ const BookWaitlist = () => {
       )}
 
       {enabled && open && status !== 'done' && (
-        <form className="waitlist-form" onSubmit={submit}>
-          <label className="waitlist-label" htmlFor="waitlist-email">
-            Get an email when the book is out.
-          </label>
-          <div className="waitlist-row">
-            <input
-              id="waitlist-email"
-              className="waitlist-input"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <button className="waitlist-submit" type="submit" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Sending…' : 'Notify me'}
-            </button>
-          </div>
-          {status === 'error' && (
-            <p className="waitlist-note is-error">That didn't go through. Please try again.</p>
-          )}
-        </form>
+        <WaitlistForm waitlist={waitlist} id="waitlist-email" label="Get an email when the book is out." />
       )}
 
       {status === 'done' && (

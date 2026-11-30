@@ -13,6 +13,8 @@ import Premium from './components/Premium/premium';
 import Availability from './components/availability/availability';
 import PrivacyPolicy from './components/PrivacyPolicy/privacyPolicy';
 import Links from './components/Links/links';
+import Books from './components/Books/books';
+import { BOOKS, BOOK_AUTHOR, BOOK_SUBTITLE, BOOK_TITLE } from './books';
 import { jumpTo } from './siteHelpers';
 
 const TITLE = 'Thriill — Train Your Ear';
@@ -72,6 +74,7 @@ function HomePage() {
         <About />
         <Repertoire />
         <Premium />
+        <Books />
         <Availability />
       </main>
       <Footer />
@@ -101,6 +104,53 @@ function PrivacyPage() {
   );
 }
 
+// The Back to Basics workbook page: the same cards as the home page section, plus more
+// about the book. Shared on its own (Instagram, the app, emails), so it has its own
+// title, description and Book data for search engines.
+const BOOKS_DESCRIPTION =
+  'Back to Basics, the music theory workbook from Thriill: note names, accidentals and clefs, 700+ practice questions with answers. ABC and Do Re Mi editions.';
+const BOOKS_STRUCTURED_DATA = {
+  '@context': 'https://schema.org',
+  '@graph': BOOKS.map((book) => ({
+    '@type': 'Book',
+    name: `${BOOK_TITLE}: ${BOOK_SUBTITLE} (${book.edition})`,
+    author: { '@type': 'Person', name: BOOK_AUTHOR },
+    isbn: book.isbn.replace(/-/g, ''),
+    bookFormat: 'https://schema.org/Paperback',
+    numberOfPages: 64,
+    image: `https://thriill.com${book.cover}`,
+    inLanguage: 'en',
+  })),
+};
+
+function BooksPage() {
+  useEffect(() => {
+    jumpTo(null);
+  }, []);
+
+  return (
+    <div className="thriill-site">
+      <Helmet>
+        <title>Back to Basics: Music Theory Workbook — Thriill</title>
+        <meta name="description" content={BOOKS_DESCRIPTION} />
+        <link rel="canonical" href="https://thriill.com/books" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Back to Basics: Music Theory Workbook" />
+        <meta property="og:description" content={BOOKS_DESCRIPTION} />
+        <meta property="og:url" content="https://thriill.com/books" />
+        <meta property="og:image" content={`https://thriill.com${BOOKS[0].cover}`} />
+        <script type="application/ld+json">{JSON.stringify(BOOKS_STRUCTURED_DATA)}</script>
+      </Helmet>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <Header home={false} />
+      <main id="main">
+        <Books full />
+      </main>
+      <Footer home={false} />
+    </div>
+  );
+}
+
 // The "link in bio" page for social profiles. Not linked from anywhere on the site,
 // and kept out of search results; it is only shared directly.
 function LinksPage() {
@@ -124,6 +174,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/privacy-policy" element={<PrivacyPage />} />
+        <Route path="/books" element={<BooksPage />} />
         <Route path="/links" element={<LinksPage />} />
         <Route path="/link" element={<LinksPage />} />
         {/* Any other address (an old bookmark, a typo) goes to the home page instead of a blank page. */}
