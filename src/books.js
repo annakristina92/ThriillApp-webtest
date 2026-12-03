@@ -4,7 +4,7 @@
 // opens the right book on amazon.com (KDP gives a paperback with its own ISBN the
 // ISBN-10 as its ASIN, in every Amazon store), then set BOOKS_ON_AMAZON to true.
 // That swaps the waitlist for the "Buy on Amazon" buttons everywhere on the site.
-export const BOOKS_ON_AMAZON = false;
+export const BOOKS_ON_AMAZON = true;
 
 export const BOOKS = [
   {
@@ -109,4 +109,24 @@ export function storeForCountry(country) {
 
 export function amazonUrl(domain, asin) {
   return `https://www.${domain}/dp/${asin}`;
+}
+
+// The one place that picks the visitor's Amazon store. The Buy buttons on the home page
+// and /books, and the short /books/get/<edition> links, all use it, so every link sends
+// the same visitor to the same store. Anything unexpected falls back to amazon.com.
+export function visitorStore() {
+  try {
+    return storeForCountry(detectCountry());
+  } catch {
+    return AMAZON_STORES[0];
+  }
+}
+
+export function findBook(id) {
+  return BOOKS.find((book) => book.id === String(id || '').toLowerCase()) || null;
+}
+
+// The Amazon page of one book in the given store (the visitor's own by default).
+export function bookAmazonUrl(book, store = visitorStore()) {
+  return amazonUrl(store.domain, book.asin);
 }

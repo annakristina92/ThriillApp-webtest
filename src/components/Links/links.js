@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { IOS_URL, ANDROID_URL } from '../../siteData';
 import { usePlatform } from '../../siteHelpers';
 import Icon from '../Icon/icon';
-import BookWaitlist from '../BookWaitlist/bookWaitlist';
+import { BOOKS, BOOK_TITLE } from '../../books';
 import logo from '../../assets/logo.svg';
 import './links.scss';
 
@@ -79,7 +79,23 @@ const Links = () => {
       <ul className="links-list">
         {stores.map(card)}
         <li>
-          <BookWaitlist />
+          <div className="links-card is-book">
+            <div className="links-book-row">
+              <span className="links-badge"><Icon name="book" /></span>
+              <span className="links-body">
+                <span className="links-eyebrow">Amazon · paperback</span>
+                <span className="links-title">{BOOK_TITLE}</span>
+              </span>
+            </div>
+            {/* The short links send each visitor to their own Amazon store. */}
+            <div className="links-book-editions">
+              {BOOKS.map((book) => (
+                <a key={book.id} className="links-book-btn" href={`/books/get/${book.id}`} target="_blank" rel="noopener noreferrer">
+                  {book.edition}
+                </a>
+              ))}
+            </div>
+          </div>
         </li>
         {OTHER_LINKS.map(card)}
       </ul>

@@ -9,9 +9,8 @@ import {
   BOOK_TITLE,
   BOOKS,
   BOOKS_ON_AMAZON,
-  amazonUrl,
-  detectCountry,
-  storeForCountry,
+  bookAmazonUrl,
+  visitorStore,
 } from '../../books';
 import { useBookWaitlist, WaitlistForm } from '../BookWaitlist/bookWaitlist';
 import './books.scss';
@@ -41,7 +40,7 @@ const BookCard = ({ book, store }) => (
         {BOOKS_ON_AMAZON && (
           <a
             className="ts-btn ts-btn-primary ts-btn-small"
-            href={amazonUrl(store.domain, book.asin)}
+            href={bookAmazonUrl(book, store)}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -93,7 +92,7 @@ const BooksFooter = ({ store, setStore }) => {
 // `full` is the /books page: the same cards with more about the workbook. Without it,
 // the compact section on the home page.
 const Books = ({ full = false }) => {
-  const [store, setStore] = useState(() => storeForCountry(detectCountry()));
+  const [store, setStore] = useState(visitorStore);
   const Heading = full ? 'h1' : 'h2';
 
   return (

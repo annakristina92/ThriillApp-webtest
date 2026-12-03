@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { BOOK_WAITLIST_URL } from '../../siteData';
-import Icon from '../Icon/icon';
 
-// The Theory Book card on the links page, with its waitlist. Sign-ups go to a Brevo
+// The book waitlist (shown while BOOKS_ON_AMAZON is false). Sign-ups go to a Brevo
 // form (BOOK_WAITLIST_URL), using the field names from Brevo's own embed code. Brevo's
 // form endpoint does not allow reading its reply from another site, so the request is
 // sent "no-cors" and a request that reaches Brevo counts as success.
@@ -30,8 +29,7 @@ export function useBookWaitlist() {
   return { email, setEmail, status, enabled, submit };
 }
 
-// The email field and button, shared by the links page and the books section so both
-// sign up to the same Brevo list in exactly the same way.
+// The email field and button of the books section's waitlist.
 export function WaitlistForm({ waitlist, id, label }) {
   const { email, setEmail, status, submit } = waitlist;
   return (
@@ -61,40 +59,3 @@ export function WaitlistForm({ waitlist, id, label }) {
     </form>
   );
 }
-
-const BookWaitlist = () => {
-  const [open, setOpen] = useState(false);
-  const waitlist = useBookWaitlist();
-  const { status, enabled } = waitlist;
-
-  return (
-    <div className={`links-card is-soon${open ? ' is-open' : ''}`}>
-      <div className="links-book-row">
-        <span className="links-badge"><Icon name="book" /></span>
-        <span className="links-body">
-          <span className="links-eyebrow">Amazon</span>
-          <span className="links-title">The Theory Book</span>
-        </span>
-        <span className="links-soon">Coming soon</span>
-      </div>
-
-      {enabled && !open && (
-        <button className="waitlist-open" type="button" onClick={() => setOpen(true)}>
-          Join the waitlist
-        </button>
-      )}
-
-      {enabled && open && status !== 'done' && (
-        <WaitlistForm waitlist={waitlist} id="waitlist-email" label="Get an email when the book is out." />
-      )}
-
-      {status === 'done' && (
-        <p className="waitlist-done" role="status">
-          You're on the list! Check your inbox to confirm.
-        </p>
-      )}
-    </div>
-  );
-};
-
-export default BookWaitlist;

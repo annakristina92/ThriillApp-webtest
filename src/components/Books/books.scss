@@ -129,3 +129,15 @@
     .book-cover img { max-width: 220px; }
   }
 }
+
+/* /books/get/<edition>: the one line shown while the visitor is sent on to Amazon. */
+.thriill-site .get-book {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: var(--text-dim);
+}
+.thriill-site .get-book a { color: inherit; }

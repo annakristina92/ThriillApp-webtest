@@ -1,7 +1,7 @@
 import './App.scss';
 import './styles/newsite.scss';
 import { Helmet } from 'react-helmet';
-import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import Header from './components/Header/header';
 import Footer from './components/Footer/footer';
@@ -14,7 +14,7 @@ import Availability from './components/availability/availability';
 import PrivacyPolicy from './components/PrivacyPolicy/privacyPolicy';
 import Links from './components/Links/links';
 import Books from './components/Books/books';
-import { BOOKS, BOOK_AUTHOR, BOOK_SUBTITLE, BOOK_TITLE } from './books';
+import { BOOKS, BOOK_AUTHOR, BOOK_SUBTITLE, BOOK_TITLE, bookAmazonUrl, findBook } from './books';
 import { jumpTo } from './siteHelpers';
 
 const TITLE = 'Thriill — Train Your Ear';
@@ -151,6 +151,33 @@ function BooksPage() {
   );
 }
 
+// Short "Get the book" links for the app and social posts: /books/get/abc and
+// /books/get/doremi send the visitor straight to the book in their own Amazon store.
+// location.replace keeps this page out of the history, so Back from Amazon returns to
+// where the visitor came from instead of bouncing them to Amazon again. The link on the
+// page is there in case a browser blocks the redirect. Any other edition goes to /books.
+function GetBookPage() {
+  const book = findBook(useParams().edition);
+  const url = book ? bookAmazonUrl(book) : null;
+
+  useEffect(() => {
+    if (url) window.location.replace(url);
+  }, [url]);
+
+  if (!book) return <Navigate to="/books" replace />;
+  return (
+    <div className="thriill-site">
+      <Helmet>
+        <title>{`${BOOK_TITLE}: ${book.edition} — Thriill`}</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
+      <p className="get-book">
+        <a href={url}>Opening Amazon…</a>
+      </p>
+    </div>
+  );
+}
+
 // The "link in bio" page for social profiles. Not linked from anywhere on the site,
 // and kept out of search results; it is only shared directly.
 function LinksPage() {
@@ -175,6 +202,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/privacy-policy" element={<PrivacyPage />} />
         <Route path="/books" element={<BooksPage />} />
+        <Route path="/books/get/:edition" element={<GetBookPage />} />
         <Route path="/links" element={<LinksPage />} />
         <Route path="/link" element={<LinksPage />} />
         {/* Any other address (an old bookmark, a typo) goes to the home page instead of a blank page. */}
