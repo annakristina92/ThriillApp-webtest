@@ -1025,10 +1025,11 @@ section h2 {
 .socials ul { display: flex; flex-direction: row; flex-wrap: wrap; gap: 18px; margin-top: 12px; }
 .socials a { color: var(--text-dim); font-weight: 600; }
 .socials a:hover { color: var(--accent); }
-/* The one quiet line under the social links that points to Support. */
-.socials .support-note { margin: 18px 0 0; font-size: 0.85rem; color: var(--text-dim); }
-.socials .support-note a { font-weight: 600; color: var(--text-dim); text-decoration: underline; text-underline-offset: 3px; }
-.socials .support-note a:hover { color: var(--accent); }
+/* "Support us" under the social links: same look as the "Follow us" line above it,
+   centred like everything else in the column; it only lights up on hover. */
+.final-cta-contact .socials .support-us { margin: 22px auto 0; }
+.final-cta-contact .socials .support-us a { color: inherit; font-weight: inherit; }
+.final-cta-contact .socials .support-us a:hover { color: var(--accent); }
 
 /* ---------- Footer ---------- */
 .site-footer {

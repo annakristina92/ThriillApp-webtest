@@ -52,8 +52,8 @@ const Availability = () => {
                 </li>
               ))}
             </ul>
-            <p className="support-note">
-              <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">Support Thriill</a>
+            <p className="support-us">
+              <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">Support us</a>
             </p>
           </div>
         </div>
