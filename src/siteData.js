@@ -5,6 +5,10 @@
 export const IOS_URL = 'https://apps.apple.com/in/app/thriill-train-your-ear/id6744299502';
 export const ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.thriill.app';
 
+// Where "Support" links go (the Ko-fi page): the bottom menu, the line under the
+// social links and the /links page.
+export const SUPPORT_URL = 'https://ko-fi.com/thriill';
+
 export const NAV_ITEMS = [
   { label: 'Home', href: '#top', home: true },
   { label: 'Try it', href: '#teaser' },

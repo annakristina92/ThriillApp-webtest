@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Reveal, StoreBadges } from '../../siteHelpers';
+import { SUPPORT_URL } from '../../siteData';
 
 const SOCIALS = [
   { label: 'Instagram', href: 'https://www.instagram.com/thriillapp?igsh=dWlmbWR5NWhyYnhq' },
@@ -51,6 +52,9 @@ const Availability = () => {
                 </li>
               ))}
             </ul>
+            <p className="support-note">
+              <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">Support Thriill</a>
+            </p>
           </div>
         </div>
       </Reveal>

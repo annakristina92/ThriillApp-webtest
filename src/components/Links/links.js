@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { IOS_URL, ANDROID_URL } from '../../siteData';
+import { IOS_URL, ANDROID_URL, SUPPORT_URL } from '../../siteData';
 import { usePlatform } from '../../siteHelpers';
 import Icon from '../Icon/icon';
 import { BOOKS, BOOK_TITLE } from '../../books';
@@ -19,7 +19,7 @@ const OTHER_LINKS = [
   { label: 'TikTok', href: 'https://www.tiktok.com/@thriill.com?_t=8pkNUYkvnpg&_r=1', icon: 'tiktok' },
   { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61558666558135', icon: 'facebook' },
   { label: 'Website', href: 'https://thriill.com', icon: 'thriill' },
-  { label: 'Support us, if you like', eyebrow: 'Ko-fi', href: 'https://ko-fi.com/thriill', icon: 'kofi', kind: 'support' },
+  { label: 'Support us, if you like', eyebrow: 'Ko-fi', href: SUPPORT_URL, icon: 'kofi', kind: 'support' },
 ];
 
 const Links = () => {

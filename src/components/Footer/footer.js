@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { goHome } from '../../siteHelpers';
+import { SUPPORT_URL } from '../../siteData';
 import logo from '../../assets/logo.svg';
 
 // `home` is true on the home page (links scroll within the page). On other pages the
@@ -38,6 +39,7 @@ const Footer = ({ home = true }) => {
           {link('#premium', 'Premium')}
           <Link to="/books">Books</Link>
           <Link to="/privacy-policy">Privacy<span className="hide-mobile"> policy</span></Link>
+          <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">Support</a>
         </nav>
         <p className="copyright">© {new Date().getFullYear()} Thriill. All rights reserved.</p>
       </div>
