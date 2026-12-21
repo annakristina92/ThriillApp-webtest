@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BOOK_WAITLIST_URL } from '../../siteData';
+import { useI18n } from '../../i18n/i18n';
 
 // The book waitlist (shown while BOOKS_ON_AMAZON is false). Sign-ups go to a Brevo
 // form (BOOK_WAITLIST_URL), using the field names from Brevo's own embed code. Brevo's
@@ -32,6 +33,7 @@ export function useBookWaitlist() {
 // The email field and button of the books section's waitlist.
 export function WaitlistForm({ waitlist, id, label }) {
   const { email, setEmail, status, submit } = waitlist;
+  const { t } = useI18n();
   return (
     <form className="waitlist-form" onSubmit={submit}>
       <label className="waitlist-label" htmlFor={id}>
@@ -50,11 +52,11 @@ export function WaitlistForm({ waitlist, id, label }) {
           onChange={(e) => setEmail(e.target.value)}
         />
         <button className="waitlist-submit" type="submit" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sending…' : 'Notify me'}
+          {status === 'sending' ? t('WAITLIST_SENDING') : t('WAITLIST_NOTIFY')}
         </button>
       </div>
       {status === 'error' && (
-        <p className="waitlist-note is-error">That didn't go through. Please try again.</p>
+        <p className="waitlist-note is-error">{t('WAITLIST_ERROR')}</p>
       )}
     </form>
   );

@@ -10,13 +10,13 @@ export const ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.th
 export const SUPPORT_URL = 'https://ko-fi.com/thriill';
 
 export const NAV_ITEMS = [
-  { label: 'Home', href: '#top', home: true },
-  { label: 'Try it', href: '#teaser' },
-  { label: 'Features', href: '#features' },
-  { label: 'Repertoire', href: '#repertoire' },
-  { label: 'Premium', href: '#premium' },
-  { label: 'Books', href: '#books' },
-  { label: 'Download & Contact', href: '#download' },
+  { labelKey: 'NAV_HOME', href: '#top', home: true },
+  { labelKey: 'NAV_TRY', href: '#teaser' },
+  { labelKey: 'NAV_FEATURES', href: '#features' },
+  { labelKey: 'NAV_REPERTOIRE', href: '#repertoire' },
+  { labelKey: 'NAV_PREMIUM', href: '#premium' },
+  { labelKey: 'NAV_BOOKS', href: '#books' },
+  { labelKey: 'NAV_DOWNLOAD', href: '#download' },
 ];
 
 export const HERO_EMBED =

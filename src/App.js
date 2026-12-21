@@ -16,10 +16,8 @@ import Links from './components/Links/links';
 import Books from './components/Books/books';
 import { BOOKS, BOOK_AUTHOR, BOOK_SUBTITLE, BOOK_TITLE, bookAmazonUrl, findBook } from './books';
 import { jumpTo } from './siteHelpers';
+import { I18nProvider, useI18n } from './i18n/i18n';
 
-const TITLE = 'Thriill — Train Your Ear';
-const SHARE_DESCRIPTION =
-  'Learn music theory, note reading, and intervals through short interactive drills. Free on iOS and Android.';
 const SITE_URL = 'https://thriill.com/';
 const OG_IMAGE = `${SITE_URL}og-image.png`;
 
@@ -41,6 +39,9 @@ function HomePage() {
   // When arriving from another page (e.g. the privacy policy) with a section in the
   // URL, scroll to that section once it has rendered; otherwise start at the top.
   const { hash } = useLocation();
+  const { lang, t } = useI18n();
+  const TITLE = t('META_HOME_TITLE');
+  const SHARE_DESCRIPTION = t('META_HOME_DESCRIPTION');
   useEffect(() => {
     const target = hash ? document.getElementById(hash.slice(1)) : null;
     jumpTo(target);
@@ -48,8 +49,9 @@ function HomePage() {
 
   return (
     <div className="thriill-site">
-      <Helmet>
+      <Helmet htmlAttributes={{ lang }}>
         <title>{TITLE}</title>
+        <meta name="description" content={SHARE_DESCRIPTION} />
         <link rel="canonical" href={SITE_URL} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Thriill" />
@@ -64,9 +66,11 @@ function HomePage() {
         <meta name="twitter:description" content={SHARE_DESCRIPTION} />
         <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(STRUCTURED_DATA)}</script>
+        {/* Test copies (e.g. test.thriill.com.annakristina.net) stay out of search results. */}
+        {!/(^|\.)thriill\.com$/.test(window.location.hostname) && <meta name="robots" content="noindex" />}
       </Helmet>
 
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main">{t('SKIP_TO_CONTENT')}</a>
       <Header />
       <main id="main">
         <Main />
@@ -85,16 +89,17 @@ function HomePage() {
 // The privacy policy: same header, footer and dark styling as the home page, so it
 // reads as part of the same site rather than a separate legacy page.
 function PrivacyPage() {
+  const { lang, t } = useI18n();
   useEffect(() => {
     jumpTo(null);
   }, []);
 
   return (
     <div className="thriill-site">
-      <Helmet>
-        <title>Privacy Policy — Thriill</title>
+      <Helmet htmlAttributes={{ lang }}>
+        <title>{t('META_PRIVACY_TITLE')}</title>
       </Helmet>
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main">{t('SKIP_TO_CONTENT')}</a>
       <Header home={false} />
       <main id="main">
         <PrivacyPolicy />
@@ -107,8 +112,6 @@ function PrivacyPage() {
 // The Back to Basics workbook page: the same cards as the home page section, plus more
 // about the book. Shared on its own (Instagram, the app, emails), so it has its own
 // title, description and Book data for search engines.
-const BOOKS_DESCRIPTION =
-  'Back to Basics, the music theory workbook from Thriill: note names, accidentals and clefs, 700+ practice questions with answers. ABC and Do Re Mi editions.';
 const BOOKS_STRUCTURED_DATA = {
   '@context': 'https://schema.org',
   '@graph': BOOKS.map((book) => ({
@@ -124,14 +127,16 @@ const BOOKS_STRUCTURED_DATA = {
 };
 
 function BooksPage() {
+  const { lang, t } = useI18n();
+  const BOOKS_DESCRIPTION = t('META_BOOKS_DESCRIPTION');
   useEffect(() => {
     jumpTo(null);
   }, []);
 
   return (
     <div className="thriill-site">
-      <Helmet>
-        <title>Back to Basics: Music Theory Workbook — Thriill</title>
+      <Helmet htmlAttributes={{ lang }}>
+        <title>{t('META_BOOKS_TITLE')}</title>
         <meta name="description" content={BOOKS_DESCRIPTION} />
         <link rel="canonical" href="https://thriill.com/books" />
         <meta property="og:type" content="website" />
@@ -141,7 +146,7 @@ function BooksPage() {
         <meta property="og:image" content={`https://thriill.com${BOOKS[0].cover}`} />
         <script type="application/ld+json">{JSON.stringify(BOOKS_STRUCTURED_DATA)}</script>
       </Helmet>
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main">{t('SKIP_TO_CONTENT')}</a>
       <Header home={false} />
       <main id="main">
         <Books full />
@@ -157,6 +162,7 @@ function BooksPage() {
 // where the visitor came from instead of bouncing them to Amazon again. The link on the
 // page is there in case a browser blocks the redirect. Any other edition goes to /books.
 function GetBookPage() {
+  const { lang, t } = useI18n();
   const book = findBook(useParams().edition);
   const url = book ? bookAmazonUrl(book) : null;
 
@@ -167,12 +173,12 @@ function GetBookPage() {
   if (!book) return <Navigate to="/books" replace />;
   return (
     <div className="thriill-site">
-      <Helmet>
-        <title>{`${BOOK_TITLE}: ${book.edition} — Thriill`}</title>
+      <Helmet htmlAttributes={{ lang }}>
+        <title>{`${BOOK_TITLE}: ${t(`BOOK_EDITION_${book.id.toUpperCase()}`)} — Thriill`}</title>
         <meta name="robots" content="noindex" />
       </Helmet>
       <p className="get-book">
-        <a href={url}>Opening Amazon…</a>
+        <a href={url}>{t('OPENING_AMAZON')}</a>
       </p>
     </div>
   );
@@ -181,10 +187,11 @@ function GetBookPage() {
 // The "link in bio" page for social profiles. Not linked from anywhere on the site,
 // and kept out of search results; it is only shared directly.
 function LinksPage() {
+  const { lang, t } = useI18n();
   return (
     <div className="thriill-site">
-      <Helmet>
-        <title>Thriill — Links</title>
+      <Helmet htmlAttributes={{ lang }}>
+        <title>{t('META_LINKS_TITLE')}</title>
         <meta name="robots" content="noindex" />
       </Helmet>
       <Links />
@@ -197,6 +204,7 @@ function LinksPage() {
 // are no longer used and were removed as part of the redesign.
 function App() {
   return (
+    <I18nProvider>
     <Router>
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -209,6 +217,7 @@ function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
+    </I18nProvider>
   );
 }
 

@@ -191,3 +191,6 @@
 .thriill-site .waitlist-note { margin: 0; font-size: 0.75rem; color: var(--text-dim); }
 .thriill-site .waitlist-note.is-error { color: #ff8a8a; }
 .thriill-site .waitlist-done { margin: 0; font-weight: 700; color: #e8c66a; }
+
+/* Language picker under the links, centred. */
+.thriill-site .links-lang { display: flex; justify-content: center; margin-top: 24px; }

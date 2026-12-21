@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Reveal, storeHref, usePlatform } from '../../siteHelpers';
 import lessonKeys from '../../assets/lesson-keys.svg';
 import dice from '../../assets/dice.png';
+import { useI18n } from '../../i18n/i18n';
 
 // Mirrors the app's real "Natural Notes" drill (NoteSelectorFragment + PianoInstrument):
 // no audio and no separate submit. The target note is shown and tapping the matching
@@ -13,13 +14,13 @@ const SEQUENCE = ['F4', 'C4', 'G4'];
 const SOLFEGE = { C: 'Do', D: 'Re', E: 'Mi', F: 'Fa', G: 'Sol', A: 'La', B: 'Si' };
 const WHITE_KEYS = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4'];
 const BLACK_KEY_POSITIONS = ['12.7%', '26.4%', '55.3%', '69%', '82.7%'];
-const DEFAULT_FEEDBACK = 'Tap the key that matches the note above.';
 const NEXT_QUESTION_DELAY = 1400;
 const CORRECT_MARK = '✓';
 const WRONG_MARK = '✗';
 
 const Teaser = () => {
   const platform = usePlatform();
+  const { t } = useI18n();
   const [qIndex, setQIndex] = useState(0);
   const [picked, setPicked] = useState(null);
   const [result, setResult] = useState(null); // 'correct' | 'wrong' | null
@@ -65,14 +66,14 @@ const Teaser = () => {
     return null;
   };
 
-  let feedback = DEFAULT_FEEDBACK;
+  let feedback = t('TEASER_PROMPT');
   let feedbackKind = '';
   if (done) {
     feedback = hadMistake
-      ? 'You are in the right place! Download the app and you will rock it!'
-      : 'Great job! Download the app to expand your knowledge.';
+      ? t('TEASER_DONE_WITH_MISTAKE')
+      : t('TEASER_DONE_PERFECT');
   } else if (result === 'correct') {
-    feedback = 'Correct answer';
+    feedback = t('TEASER_CORRECT');
     feedbackKind = ' is-correct';
   } else if (isRevealing) {
     // The app shows no banner here, only the marked keys and Next.
@@ -91,15 +92,13 @@ const Teaser = () => {
         <img src={dice} alt="" width="300" height="300" />
       </div>
       <div className="ts-container">
-        <Reveal as="h2">See it. Tap it. Get it.</Reveal>
-        <Reveal as="p" className="teaser-intro">
-          A small taste of a real Thriill drill. We show you a note, you tap the matching key.
-        </Reveal>
+        <Reveal as="h2">{t('TEASER_TITLE')}</Reveal>
+        <Reveal as="p" className="teaser-intro">{t('TEASER_INTRO')}</Reveal>
 
         <Reveal className="teaser-widget" id="teaser-widget">
           <div className="drill-header">
-            <h3>Natural Notes</h3>
-            <p className="drill-tag">DRILL #1</p>
+            <h3>{t('TEASER_DRILL_NAME')}</h3>
+            <p className="drill-tag">{t('TEASER_DRILL_TAG')}</p>
           </div>
 
           <div className="mini-piano" id="mini-piano">
@@ -148,7 +147,7 @@ const Teaser = () => {
 
           {isRevealing ? (
             <button className="reveal-next-btn" type="button" onClick={goToNext}>
-              Next
+              {t('TEASER_NEXT')}
             </button>
           ) : (
             <p className={`teaser-feedback${feedbackKind}`} id="teaser-feedback" aria-live="polite">
@@ -161,7 +160,7 @@ const Teaser = () => {
             href={storeHref(platform)}
             hidden={!done}
           >
-            Get the app
+            {t('GET_THE_APP')}
           </a>
           <p className="teaser-progress" id="teaser-progress">
             {Math.min(qIndex + 1, SEQUENCE.length)} / {SEQUENCE.length}

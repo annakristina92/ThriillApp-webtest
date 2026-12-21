@@ -1,9 +1,14 @@
 import React from "react";
 import './privacyPolicy.scss';
+import { useI18n } from '../../i18n/i18n';
 
+// The policy itself is a legal text and stays in English; other languages get one line
+// saying so above it.
 const PrivacyPolicy = () => {
+    const { t } = useI18n();
     return (
         <div className="privacypolicy-container">
+            {t('PRIVACY_IN_ENGLISH') && <p className="privacy-language">{t('PRIVACY_IN_ENGLISH')}</p>}
             <h1>Privacy Policy</h1>
 
             <p>
