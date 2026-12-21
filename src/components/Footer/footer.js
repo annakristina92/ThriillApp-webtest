@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom';
 import { goHome } from '../../siteHelpers';
 import { SUPPORT_URL } from '../../siteData';
 import logo from '../../assets/logo.svg';
+import { useI18n } from '../../i18n/i18n';
 
 // `home` is true on the home page (links scroll within the page). On other pages the
 // links take the visitor back to the same section of the home page.
 const Footer = ({ home = true }) => {
+  const { t } = useI18n();
   const link = (href, children) =>
     home ? (
       <a href={href}>{children}</a>
@@ -29,19 +31,19 @@ const Footer = ({ home = true }) => {
         )}
         <nav aria-label="Footer">
           {home ? (
-            <a href="#top" onClick={goHome}>Home</a>
+            <a href="#top" onClick={goHome}>{t('NAV_HOME')}</a>
           ) : (
-            <Link to="/">Home</Link>
+            <Link to="/">{t('NAV_HOME')}</Link>
           )}
-          {link('#teaser', <>Try<span className="hide-mobile"> it</span></>)}
-          {link('#features', 'Features')}
-          {link('#repertoire', 'Repertoire')}
-          {link('#premium', 'Premium')}
-          <Link to="/books">Books</Link>
-          <Link to="/privacy-policy">Privacy<span className="hide-mobile"> policy</span></Link>
-          <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">Support</a>
+          {link('#teaser', <><span className="hide-mobile">{t('NAV_TRY')}</span><span className="show-mobile">{t('NAV_TRY_SHORT')}</span></>)}
+          {link('#features', t('NAV_FEATURES'))}
+          {link('#repertoire', t('NAV_REPERTOIRE'))}
+          {link('#premium', t('NAV_PREMIUM'))}
+          <Link to="/books">{t('NAV_BOOKS')}</Link>
+          <Link to="/privacy-policy"><span className="hide-mobile">{t('NAV_PRIVACY')}</span><span className="show-mobile">{t('NAV_PRIVACY_SHORT')}</span></Link>
+          <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">{t('NAV_SUPPORT')}</a>
         </nav>
-        <p className="copyright">© {new Date().getFullYear()} Thriill. All rights reserved.</p>
+        <p className="copyright">{t('FOOTER_RIGHTS', { year: new Date().getFullYear() })}</p>
       </div>
     </footer>
   );

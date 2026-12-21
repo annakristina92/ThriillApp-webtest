@@ -21,3 +21,10 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Promo videos are copied in before building (see public/videos/README.md)
+public/videos/*.mp4
+public/videos/*.jpg
+# Local test build and the shared node_modules link
+/build-test
+node_modules

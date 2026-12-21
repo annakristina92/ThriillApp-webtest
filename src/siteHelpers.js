@@ -2,6 +2,7 @@ import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import { IOS_URL, ANDROID_URL } from './siteData';
 import appleBadge from './assets/apple-badge.svg';
 import googleBadge from './assets/google-badge.svg';
+import { useI18n } from './i18n/i18n';
 
 export function detectPlatform() {
   const ua = navigator.userAgent || navigator.vendor || '';
@@ -117,14 +118,15 @@ export const LazyIframe = forwardRef(function LazyIframe({ src, title, ...rest }
 // App Store + Google Play badges; the visitor's own store goes first and is highlighted.
 export function StoreBadges() {
   const platform = usePlatform();
+  const { t } = useI18n();
   const ios = (
     <a
       key="ios"
       href={IOS_URL}
       className={platform === 'ios' ? 'is-primary-store' : undefined}
-      aria-label="Download on the App Store"
+      aria-label={t('BADGE_APP_STORE')}
     >
-      <img src={appleBadge} alt="Download on the App Store" height="48" />
+      <img src={appleBadge} alt={t('BADGE_APP_STORE')} height="48" />
     </a>
   );
   const android = (
@@ -132,15 +134,15 @@ export function StoreBadges() {
       key="android"
       href={ANDROID_URL}
       className={platform === 'android' ? 'is-primary-store' : undefined}
-      aria-label="Get it on Google Play"
+      aria-label={t('BADGE_GOOGLE_PLAY')}
     >
-      <img src={googleBadge} alt="Get it on Google Play" height="48" />
+      <img src={googleBadge} alt={t('BADGE_GOOGLE_PLAY')} height="48" />
     </a>
   );
   return <div className="store-badges">{platform === 'android' ? [android, ios] : [ios, android]}</div>;
 }
 
-function legacyCopy(url, onCopied) {
+function legacyCopy(url, onCopied, promptText = 'Copy this link:') {
   // navigator.clipboard can be denied by permissions policy with no prompt at all;
   // this older approach works in more places.
   const input = document.createElement('textarea');
@@ -158,25 +160,33 @@ function legacyCopy(url, onCopied) {
   }
   document.body.removeChild(input);
   if (ok) onCopied();
-  else window.prompt('Copy this link:', url);
+  else window.prompt(promptText, url);
 }
 
-function copyFallback(url, onCopied) {
+function copyFallback(url, onCopied, promptText) {
   if (!navigator.clipboard) {
-    legacyCopy(url, onCopied);
+    legacyCopy(url, onCopied, promptText);
     return;
   }
-  navigator.clipboard.writeText(url).then(onCopied, () => legacyCopy(url, onCopied));
+  navigator.clipboard.writeText(url).then(onCopied, () => legacyCopy(url, onCopied, promptText));
 }
 
 // Native share sheet where the platform provides one, copy-link everywhere else.
-export function shareLink(title, url, onCopied) {
+// `promptText` is the (translated) line shown if the link has to be copied by hand.
+export function shareLink(title, url, onCopied, promptText) {
   if (navigator.share) {
     navigator.share({ title, url }).catch((err) => {
       if (err && err.name === 'AbortError') return;
-      copyFallback(url, onCopied);
+      copyFallback(url, onCopied, promptText);
     });
     return;
   }
-  copyFallback(url, onCopied);
+  copyFallback(url, onCopied, promptText);
+}
+
+// Turns <b>…</b> in a translated sentence into bold text, without inserting raw HTML.
+export function withBold(text) {
+  return text.split(/(<b>.*?<\/b>)/g).map((part, i) =>
+    part.startsWith('<b>') ? <strong key={i}>{part.slice(3, -4)}</strong> : part,
+  );
 }

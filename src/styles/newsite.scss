@@ -230,13 +230,15 @@ p { margin: 0 0 1em; color: var(--text-dim); }
   overflow: hidden;
 }
 .phone-screen { position: absolute; inset: 0; }
-.phone-screen iframe {
+.phone-screen iframe,
+.phone-screen .phone-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
 }
+.phone-screen .phone-video { object-fit: cover; background: #000; }
 /* Blocks hover/mouse from ever reaching the YouTube iframe, so its native
    play/pause/next chrome never appears — our own unmute button (higher
    z-index) is the only control. */
@@ -1194,4 +1196,76 @@ section h2 {
 }
 .main-nav.open ul { flex-direction: column; gap: 18px; }
 
+
+/* ---------- Language picker (header, /links) ----------
+   A native <select> stretched invisibly over a small "globe + EN" label, so it looks
+   like part of the header but opens the phone's own list picker. */
+.lang-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lang-picker:hover,
+.lang-picker:focus-within { color: var(--text); border-color: var(--text-dim); }
+.lang-picker-globe { display: inline-flex; }
+.lang-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px; /* keeps iPhones from zooming in when the list opens */
+}
+.lang-picker select option { color: #000; }
+.header-lang { flex-shrink: 0; }
+
+/* Short / long menu labels: the long one on bigger screens, the short one on phones. */
+.show-mobile { display: none; }
+@media (max-width: 640px) {
+  .show-mobile { display: inline; }
+}
+
+/* One quiet line under the book section's intro, in languages other than English. */
+.books-language {
+  margin: -8px auto 24px;
+  max-width: 60ch;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+.privacy-language {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+/* Header that has run out of room for the menu words (see Header): the ☰ button
+   takes over, as on a phone. The "Get the app" button and language stay. */
+.main-nav a { white-space: nowrap; }
+.site-header.is-tight .header-inner { gap: 16px; }
+.site-header.is-tight .main-nav ul { gap: 16px; }
+.site-header.is-tight .main-nav a { font-size: 0.88rem; }
+.site-header.is-compact .main-nav { display: none; }
+.site-header.is-compact .main-nav.open { display: flex; }
+.site-header.is-compact .nav-toggle { display: flex; }
+
+/* Korean and Japanese: the wide letter-spacing of the small capitals labels is made
+   for Latin letters and just pulls Hangul / kana apart, so it is turned off; Japanese
+   headings break between phrases (and balance their lines) instead of mid-word. */
+&:is(:lang(ko), :lang(ja)) * { letter-spacing: 0 !important; }
+&:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; text-wrap: balance; }
+/* Korean breaks lines between words (at spaces), never inside one. */
+&:lang(ko) * { word-break: keep-all; overflow-wrap: break-word; }
+&:lang(ko) :is(h1, h2, h3) { text-wrap: balance; }
 }

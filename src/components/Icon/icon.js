@@ -1,5 +1,6 @@
 import iconPlay from '../../assets/icon-play.svg';
 import iconDownload from '../../assets/icon-download.svg';
+import iconEye from '../../assets/icon-eye.svg';
 import iconShare from '../../assets/icon-share.svg';
 import iconClose from '../../assets/icon-close.svg';
 import iconMuted from '../../assets/icon-muted.svg';
@@ -16,6 +17,7 @@ import linkBook from '../../assets/link-book.svg';
 const ICONS = {
   play: iconPlay,
   download: iconDownload,
+  eye: iconEye,
   share: iconShare,
   close: iconClose,
   muted: iconMuted,

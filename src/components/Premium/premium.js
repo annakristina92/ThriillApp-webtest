@@ -4,6 +4,7 @@ import skeleton from '../../assets/lesson4-skeleton.svg';
 import moon from '../../assets/lesson5-moon.svg';
 import eye from '../../assets/lesson6-eye.svg';
 import dove from '../../assets/lesson7-dove.svg';
+import { useI18n } from '../../i18n/i18n';
 
 const FLOATING_ICONS = [
   { src: bee, pos: 'pos-1' },
@@ -13,14 +14,11 @@ const FLOATING_ICONS = [
   { src: dove, pos: 'pos-5' },
 ];
 
-const PREMIUM_POINTS = [
-  'Full note & interval course library with video and text lessons',
-  'Unlimited practice, no daily caps',
-  'Progress tracking & scoreboard history',
-  'Piano sheet repertoire library',
-];
+const PREMIUM_POINTS = ['PREMIUM_POINT_1', 'PREMIUM_POINT_2', 'PREMIUM_POINT_3', 'PREMIUM_POINT_4'];
 
-const Premium = () => (
+const Premium = () => {
+  const { t } = useI18n();
+  return (
   <section className="premium" id="premium">
     <div className="premium-bg" aria-hidden="true">
       {FLOATING_ICONS.map((icon) => (
@@ -28,21 +26,19 @@ const Premium = () => (
       ))}
     </div>
     <div className="ts-container premium-inner">
-      <Reveal as="p" className="eyebrow">Go further</Reveal>
-      <Reveal as="h2">Free to start. Upgrade when you're ready.</Reveal>
-      <Reveal as="p" className="premium-sub">
-        Premium unlocks the full course library, unlimited practice and games — with a free
-        trial in the app, so you can see it's worth it before you pay.
-      </Reveal>
+      <Reveal as="p" className="eyebrow">{t('PREMIUM_EYEBROW')}</Reveal>
+      <Reveal as="h2">{t('PREMIUM_TITLE')}</Reveal>
+      <Reveal as="p" className="premium-sub">{t('PREMIUM_SUB')}</Reveal>
       <Reveal as="ul" className="premium-list">
         {PREMIUM_POINTS.map((point) => (
           <li key={point}>
-            <span className="tick" aria-hidden="true">✓</span> {point}
+            <span className="tick" aria-hidden="true">✓</span> {t(point)}
           </li>
         ))}
       </Reveal>
     </div>
   </section>
-);
+  );
+};
 
 export default Premium;
